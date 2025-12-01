@@ -1,0 +1,278 @@
+/* Estilos para ReportePersona - CORREGIDO */
+.reporte-persona-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  width: 100%;
+}
+
+.reporte-persona-content {
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .reporte-persona-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .reporte-persona-content {
+    padding: 1rem;
+  }
+}
+
+/* Header section - MEJORADO */
+.reporte-persona-header {
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.reporte-persona-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.reporte-persona-subtitle {
+  font-size: 1.25rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .reporte-persona-title {
+    font-size: 2rem;
+  }
+  
+  .reporte-persona-subtitle {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .reporte-persona-title {
+    font-size: 1.75rem;
+  }
+  
+  .reporte-persona-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Error message */
+.error-message {
+  background-color: #fef2f2;
+  border: 2px solid #fecaca;
+  color: #dc2626;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.125rem;
+  width: 100%;
+}
+
+/* Create button - POSICIÓN MEJORADA */
+.create-button-container {
+  margin-bottom: 2rem;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.create-button {
+  background-color: #059669;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.create-button:hover {
+  background-color: #047857;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.create-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.3);
+}
+
+.create-button:active {
+  transform: translateY(0);
+}
+
+.create-button-icon {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .create-button {
+    width: auto;
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .create-button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .create-button-container {
+    justify-content: center;
+  }
+}
+
+/* Loading state (optional) */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  width: 100%;
+}
+
+.loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid #e5e7eb;
+  border-top-color: #059669;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success message (optional) */
+.success-message {
+  background-color: #d1fae5;
+  border: 2px solid #a7f3d0;
+  color: #065f46;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.125rem;
+  width: 100%;
+}
+
+/* Empty state (optional) */
+.empty-state {
+  background-color: white;
+  padding: 3rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  text-align: center;
+  width: 100%;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  color: #9ca3af;
+  margin-bottom: 1rem;
+}
+
+.empty-state-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state-description {
+  color: #6b7280;
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Animation for form appearance */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-container {
+  animation: slideDown 0.3s ease-out;
+  width: 100%;
+}
+
+/* Asegurar que el formulario ocupe todo el ancho */
+.form-container > div {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .reporte-persona-content {
+    padding: 1rem;
+  }
+}
+
+/* Accesibility improvements */
+.reporte-persona-title:focus,
+.reporte-persona-subtitle:focus {
+  outline: 2px solid #059669;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Print styles */
+@media print {
+  .reporte-persona-container {
+    background-color: white;
+  }
+  
+  .create-button {
+    display: none;
+  }
+  
+  .error-message,
+  .success-message {
+    border: 1px solid #d1d5db;
+  }
+}
+
+/* FIX: Asegurar que la tabla ocupe todo el ancho */
+.reporte-persona-content > div:last-child {
+  width: 100%;
+}
+
+/* FIX: Para el formulario cuando está visible */
+.reporte-persona-content > .form-container {
+  width: 100%;
+}
+
+/* FIX: Para cuando mostramos el botón y la tabla */
+.reporte-persona-content > .create-button-container + div {
+  width: 100%;
+}

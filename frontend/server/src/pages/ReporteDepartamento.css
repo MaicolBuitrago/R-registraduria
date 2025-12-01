@@ -1,0 +1,511 @@
+/* ReporteDepartamento.css - ACTUALIZADO */
+.reporte-container {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  width: 100%;
+}
+
+.reporte-content {
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.reporte-header {
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.reporte-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.reporte-subtitle {
+  font-size: 1.25rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* Resumen general */
+.stats-summary {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.stats-summary-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1.5rem;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+}
+
+.summary-card.total {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.summary-card.male {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  color: white;
+}
+
+.summary-card.female {
+  background: linear-gradient(135deg, #f472b6, #db2777);
+  color: white;
+}
+
+.summary-card.other {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+  color: white;
+}
+
+.summary-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.summary-label {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 0.25rem;
+}
+
+.summary-percentage {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+/* Filtros */
+.filter-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.filter-select {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background-color: white;
+}
+
+.clear-filter-button {
+  padding: 0.5rem 1rem;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.clear-filter-button:hover {
+  background-color: #dc2626;
+}
+
+/* Tabla de estadísticas */
+.stats-table-container {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.stats-table-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1.5rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.stats-table th {
+  background-color: #f9fafb;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.stats-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  color: #4b5563;
+}
+
+.stats-table tr:hover {
+  background-color: #f9fafb;
+}
+
+.stats-table tr.selected-row {
+  background-color: #eff6ff;
+}
+
+.depto-name {
+  font-weight: 600;
+  color: #1f2937;
+  min-width: 150px;
+}
+
+.total-count {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.male-count {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.female-count {
+  color: #db2777;
+  font-weight: 600;
+}
+
+.other-count {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.male-percentage {
+  color: #3b82f6;
+}
+
+.female-percentage {
+  color: #db2777;
+}
+
+.other-percentage {
+  color: #6b7280;
+}
+
+.no-data {
+  text-align: center;
+  color: #9ca3af;
+  padding: 2rem !important;
+}
+
+/* Sección de detalle */
+.detail-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.detail-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1.5rem;
+}
+
+.detail-count {
+  color: #6b7280;
+  font-weight: normal;
+  font-size: 1rem;
+}
+
+.detail-table-container {
+  overflow-x: auto;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.detail-table th {
+  background-color: #f9fafb;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.detail-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  color: #4b5563;
+}
+
+.detail-table tr:hover {
+  background-color: #f9fafb;
+}
+
+.person-id {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.person-name {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.sex-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sex-badge.male {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.sex-badge.female {
+  background-color: #fce7f3;
+  color: #be185d;
+}
+
+.sex-badge.other {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+/* Gráficos */
+.charts-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.charts-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1.5rem;
+}
+
+.charts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chart-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chart-label {
+  min-width: 150px;
+  font-weight: 600;
+  color: #374151;
+  text-align: right;
+}
+
+.chart-bar {
+  flex: 1;
+  height: 24px;
+  background-color: #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+}
+
+.chart-bar-male {
+  background-color: #3b82f6;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.chart-bar-female {
+  background-color: #db2777;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.chart-bar-other {
+  background-color: #9ca3af;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.chart-total {
+  min-width: 50px;
+  text-align: right;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Loading y errores */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+}
+
+.loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: #6b7280;
+  font-size: 1.125rem;
+}
+
+.error-container {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  color: #dc2626;
+}
+
+.error-container h3 {
+  margin-bottom: 1rem;
+}
+
+.retry-button {
+  margin-top: 1rem;
+  padding: 0.5rem 1.5rem;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background-color: #2563eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .reporte-content {
+    padding: 1rem;
+  }
+  
+  .reporte-title {
+    font-size: 2rem;
+  }
+  
+  .reporte-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .filter-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filter-select {
+    min-width: 100%;
+  }
+  
+  .chart-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  
+  .chart-label {
+    text-align: left;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .reporte-title {
+    font-size: 1.75rem;
+  }
+  
+  .stats-table-title,
+  .detail-title,
+  .charts-title {
+    font-size: 1.25rem;
+  }
+}

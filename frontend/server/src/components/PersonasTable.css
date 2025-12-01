@@ -1,0 +1,324 @@
+/* Estilos para PersonasTable */
+.personas-table-container {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+/* Header de la tabla */
+.table-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+}
+
+.table-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.table-subtitle {
+  color: #4b5563;
+  font-size: 1.125rem;
+}
+
+/* Contenedor de tabla con scroll */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* Estilos de la tabla */
+.data-table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Estilos para el thead */
+.table-head {
+  background-color: #f9fafb;
+}
+
+.table-header-row {
+  background-color: #f9fafb;
+}
+
+.table-header-cell {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+/* Estilos para el tbody */
+.table-body {
+  background-color: white;
+}
+
+.table-row {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+  background-color: #f9fafb;
+}
+
+.table-cell {
+  padding: 1rem 1.5rem;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+/* Celdas específicas */
+.id-cell {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.name-cell {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.date-cell {
+  color: #374151;
+}
+
+/* Estilos para badge de sexo */
+.sex-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  line-height: 1.25;
+}
+
+.sex-badge-male {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.sex-badge-female {
+  background-color: #fce7f3;
+  color: #be185d;
+}
+
+.sex-badge-other {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+/* Estilos para acciones */
+.actions-cell {
+  padding: 1rem 1.5rem;
+  white-space: nowrap;
+}
+
+.actions-container {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.action-button {
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.edit-button {
+  color: #2563eb;
+}
+
+.edit-button:hover {
+  color: #1e40af;
+  background-color: #eff6ff;
+}
+
+.delete-button {
+  color: #dc2626;
+}
+
+.delete-button:hover {
+  color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+/* Mensaje vacío */
+.empty-message {
+  text-align: center;
+  padding: 3rem;
+  color: #6b7280;
+  font-size: 1.125rem;
+}
+
+/* Loading spinner */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+}
+
+.loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error message */
+.error-container {
+  background-color: #fef2f2;
+  border: 2px solid #fecaca;
+  color: #dc2626;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .personas-table-container {
+    margin: 0 -1rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .table-header {
+    padding: 1rem;
+  }
+
+  .table-title {
+    font-size: 1.25rem;
+  }
+
+  .table-subtitle {
+    font-size: 1rem;
+  }
+
+  .table-header-cell,
+  .table-cell {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .actions-container {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .action-button {
+    padding: 0.5rem;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Estilos para tabla striped (opcional) */
+.table-row:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.table-row:nth-child(even):hover {
+  background-color: #f3f4f6;
+}
+
+/* Scrollbar styling */
+.table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Accesibilidad */
+.action-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.table-header-cell:focus-visible,
+.table-cell:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+/* Estilos para enlaces dentro de la tabla */
+.table-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.table-link:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+/* Estilos para tooltips (opcional) */
+.action-button {
+  position: relative;
+}
+
+.action-button::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #374151;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.action-button:hover::after {
+  opacity: 1;
+  visibility: visible;
+}

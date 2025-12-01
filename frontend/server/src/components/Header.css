@@ -1,0 +1,383 @@
+/* Estilos generales para el Header - CORREGIDO */
+.header-container {
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #1e3a8a 100%);
+  color: white;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Aumentado para asegurar que esté por encima */
+  border-bottom: 4px solid #60a5fa;
+  overflow: visible; /* Cambiado de hidden a visible */
+}
+
+.header-content {
+  width: 100%;
+  max-width: 95vw;
+  margin: 0 auto;
+  padding: 0 1rem;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .header-content {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-content {
+    padding: 0 2rem;
+  }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  width: 100%;
+  position: relative;
+}
+
+/* Logo y Nombre */
+.header-logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1001; /* Por encima del menú */
+}
+
+@media (min-width: 640px) {
+  .header-logo-section {
+    gap: 1.5rem;
+  }
+}
+
+.header-logo {
+  width: 4rem;
+  height: 4rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+}
+
+@media (min-width: 640px) {
+  .header-logo {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+.header-logo-text {
+  color: white;
+  font-weight: 900;
+  font-size: 1.5rem;
+  background: linear-gradient(to right, #bfdbfe, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (min-width: 640px) {
+  .header-logo-text {
+    font-size: 1.875rem;
+  }
+}
+
+.header-title-container {
+  display: flex;
+  flex-direction: column;
+  z-index: 1001;
+}
+
+.header-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  background: linear-gradient(to right, #ffffff, #dbeafe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (min-width: 640px) {
+  .header-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-title {
+    font-size: 1.875rem;
+  }
+}
+
+.header-subtitle {
+  color: #bfdbfe;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.95;
+  letter-spacing: 0.025em;
+}
+
+@media (min-width: 640px) {
+  .header-subtitle {
+    font-size: 1.125rem;
+  }
+}
+
+/* Menú desplegable - CORREGIDO */
+.header-menu-container {
+  position: relative;
+  z-index: 1002; /* Más alto que otros elementos */
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  min-height: 60px;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1003;
+}
+
+.menu-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 640px) {
+  .menu-button {
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    font-size: 1.125rem;
+    min-height: 70px;
+  }
+}
+
+.menu-button-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-button-icon {
+  font-size: 1.125rem;
+}
+
+.menu-button-arrow {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.menu-button:hover .menu-button-arrow {
+  transform: scale(1.1);
+}
+
+.menu-button-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 640px) {
+  .menu-button-arrow {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Menú desplegable - POSICIÓN CORREGIDA */
+.menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px); /* Añadido espacio extra */
+  width: 16rem;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  z-index: 9999; /* Valor muy alto */
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Overlay para capturar clics fuera del menú */
+.menu-dropdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  background: transparent;
+  display: none;
+}
+
+.menu-dropdown-overlay.active {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .menu-dropdown {
+    width: 18rem;
+  }
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item.active {
+  background: #3b82f6;
+  color: white;
+  font-weight: 600;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+}
+
+.menu-item:not(.active) {
+  color: #374151;
+}
+
+.menu-item:not(.active):hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+  transform: translateX(0.5rem);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.2s;
+}
+
+.menu-item:hover .menu-item-content {
+  transform: scale(1.05);
+}
+
+@media (min-width: 640px) {
+  .menu-item {
+    padding: 1rem 1.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+/* Efectos de partículas */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle-1 {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  width: 2rem;
+  height: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+.particle-2 {
+  position: absolute;
+  top: 50%;
+  left: -1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: rgba(191, 219, 254, 0.2);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+.particle-3 {
+  position: absolute;
+  bottom: 1rem;
+  right: 25%;
+  width: 1rem;
+  height: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Añadir animación de entrada para los elementos del menú */
+.menu-dropdown .menu-item {
+  animation: slideIn 0.3s ease-out forwards;
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* FIX: Asegurar que los botones dentro del menú tengan el mismo estilo */
+.menu-dropdown button {
+  all: unset;
+  width: 100%;
+  text-align: left;
+}
+
+/* FIX: Prevenir que el header corte el menú */
+.header-container {
+  overflow: visible !important;
+}
