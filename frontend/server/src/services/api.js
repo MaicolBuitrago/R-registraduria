@@ -1,5 +1,17 @@
 // services/api.js
-const API_BASE = '/api';
+
+// Usar variable de entorno o valor por defecto
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
+// Función helper para construir URLs completas
+const buildUrl = (endpoint) => {
+  // Si tenemos una API_BASE específica, usarla
+  if (API_BASE) {
+    return `${API_BASE}${endpoint}`;
+  }
+  // Si no, usar ruta relativa (para desarrollo con proxy)
+  return endpoint;
+};
 
 // Función helper para manejar respuestas HTTP
 const handleResponse = async (response) => {
@@ -59,8 +71,9 @@ export const personasAPI = {
   // Obtener todas las personas
   getPersonas: async () => {
     try {
-      console.log('Solicitando personas desde:', `${API_BASE}/personas`);
-      const response = await fetch(`${API_BASE}/personas`);
+      const url = buildUrl('/api/personas');
+      console.log('Solicitando personas desde:', url);
+      const response = await fetch(url);
       return await handleResponse(response);
     } catch (error) {
       console.error('Error en getPersonas:', error);
@@ -71,7 +84,9 @@ export const personasAPI = {
   // Obtener persona por ID
   getPersona: async (id) => {
     try {
-      const response = await fetch(`${API_BASE}/personas/${id}`);
+      const url = buildUrl(`/api/personas/${id}`);
+      console.log('Solicitando persona desde:', url);
+      const response = await fetch(url);
       return await handleResponse(response);
     } catch (error) {
       console.error(`Error en getPersona(${id}):`, error);
@@ -83,7 +98,8 @@ export const personasAPI = {
   createPersona: async (personaData) => {
     try {
       console.log('Creando persona:', personaData);
-      const response = await fetch(`${API_BASE}/personas`, {
+      const url = buildUrl('/api/personas');
+      const response = await fetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -101,7 +117,8 @@ export const personasAPI = {
   updatePersona: async (id, personaData) => {
     try {
       console.log(`Actualizando persona ${id}:`, personaData);
-      const response = await fetch(`${API_BASE}/personas/${id}`, {
+      const url = buildUrl(`/api/personas/${id}`);
+      const response = await fetch(url, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -119,7 +136,8 @@ export const personasAPI = {
   deletePersona: async (id) => {
     try {
       console.log(`Eliminando persona ${id}`);
-      const response = await fetch(`${API_BASE}/personas/${id}`, {
+      const url = buildUrl(`/api/personas/${id}`);
+      const response = await fetch(url, {
         method: 'DELETE',
       });
       return await handleResponse(response);
@@ -132,8 +150,9 @@ export const personasAPI = {
   // Catálogos
   getPaises: async () => {
     try {
-      console.log('Solicitando países');
-      const response = await fetch(`${API_BASE}/personas/catalogos/paises`);
+      const url = buildUrl('/api/personas/catalogos/paises');
+      console.log('Solicitando países desde:', url);
+      const response = await fetch(url);
       return await handleResponse(response);
     } catch (error) {
       console.error('Error en getPaises:', error);
@@ -143,8 +162,9 @@ export const personasAPI = {
 
   getDepartamentos: async (idPais) => {
     try {
-      console.log(`Solicitando departamentos para país ${idPais}`);
-      const response = await fetch(`${API_BASE}/personas/catalogos/departamentos/${idPais}`);
+      const url = buildUrl(`/api/personas/catalogos/departamentos/${idPais}`);
+      console.log('Solicitando departamentos desde:', url);
+      const response = await fetch(url);
       return await handleResponse(response);
     } catch (error) {
       console.error(`Error en getDepartamentos(${idPais}):`, error);
@@ -154,8 +174,9 @@ export const personasAPI = {
 
   getCiudades: async (idDepartamento) => {
     try {
-      console.log(`Solicitando ciudades para departamento ${idDepartamento}`);
-      const response = await fetch(`${API_BASE}/personas/catalogos/ciudades/${idDepartamento}`);
+      const url = buildUrl(`/api/personas/catalogos/ciudades/${idDepartamento}`);
+      console.log('Solicitando ciudades desde:', url);
+      const response = await fetch(url);
       return await handleResponse(response);
     } catch (error) {
       console.error(`Error en getCiudades(${idDepartamento}):`, error);
@@ -167,8 +188,9 @@ export const personasAPI = {
 // Función para verificar la conexión con el backend
 export const checkBackendConnection = async () => {
   try {
-    console.log('Verificando conexión con el backend...');
-    const response = await fetch(`${API_BASE}/personas`);
+    const url = buildUrl('/api/personas');
+    console.log('Verificando conexión con el backend en:', url);
+    const response = await fetch(url);
     
     if (response.ok) {
       console.log('✅ Backend conectado correctamente');
@@ -182,3 +204,15 @@ export const checkBackendConnection = async () => {
     return { connected: false, error: error.message };
   }
 };
+
+// Función para debuggear la configuración
+export const logAPIConfig = () => {
+  console.log('=== Configuración API ===');
+  console.log('VITE_API_URL:', import.meta.env.VITE_API_URL);
+  console.log('API_BASE:', API_BASE);
+  console.log('Modo producción:', import.meta.env.PROD);
+  console.log('=======================');
+};
+
+// Ejecutar log de configuración al cargar
+logAPIConfig();
