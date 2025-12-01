@@ -10,7 +10,7 @@ const app = express();
 
 // Middlewares básicos
 app.use(cors({
-  origin: ["http://localhost:5173"]
+  origin: ["https://registraduria-r.netlify.app", "http://localhost:5173"]
 }));
 
 app.use(express.json());

@@ -8,7 +8,7 @@ export default defineConfig({
     port: 5173, // o el puerto que uses
     proxy: {
       '/api': {
-        target: 'http://localhost:4000',
+        target: 'https://r-registraduria.onrender.com',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path // No reescribir la ruta
